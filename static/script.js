@@ -100,6 +100,7 @@
         let rafId = 0;
         let nextTimerId = 0;
         let reducedTimerId = 0;
+        let currentAmount = 0;
 
         function buildPath(segments) {
             const [start, ...curves] = segments;
@@ -117,6 +118,7 @@
 
         function renderPose(amount) {
             const t = Math.max(0, Math.min(1, amount));
+            currentAmount = t;
             const gingerSegments = idleTail.map((seg, row) =>
                 seg.map((val, col) => val + (heartTail[row][col] - val) * t)
             );
@@ -132,8 +134,9 @@
             gingerCat.setAttribute("transform", `translate(${gingerX.toFixed(2)} 20)`);
             blackCat.setAttribute("transform", `translate(${blackX.toFixed(2)} 20)`);
 
-            catScene.style.setProperty("--idle-tail-motion", (1 - t).toFixed(3));
-            catScene.classList.toggle("is-heart-active", t > 0.02);
+            const idleScale = Math.max(0, 1 - t / 0.35);
+            catScene.style.setProperty("--idle-tail-motion", idleScale.toFixed(3));
+            catScene.classList.toggle("is-heart-active", t >= 0.35);
 
             if (heartSparkle) {
                 const sparkleOpacity = t > 0.78 ? (t - 0.78) / 0.22 : 0;
@@ -161,25 +164,30 @@
                 return;
             }
 
+            const startAmount = currentAmount;
+            const approachMs = startAmount >= 0.99 ? 0 : Math.max(180, APPROACH_DURATION * (1 - startAmount));
+            const holdMs = RELEASE_START - APPROACH_DURATION;
+            const releaseMs = SCENE_DURATION - RELEASE_START;
+            const totalDuration = approachMs + holdMs + releaseMs;
             const startedAt = performance.now();
 
             function step(now) {
                 const elapsed = Math.max(0, now - startedAt);
                 let amount = 0;
 
-                if (elapsed < APPROACH_DURATION) {
-                    amount = smoothstep(elapsed / APPROACH_DURATION);
-                } else if (elapsed < RELEASE_START) {
+                if (elapsed < approachMs) {
+                    amount = startAmount + (1 - startAmount) * smoothstep(elapsed / approachMs);
+                } else if (elapsed < approachMs + holdMs) {
                     amount = 1;
-                } else if (elapsed < SCENE_DURATION) {
-                    amount = smoothstep((SCENE_DURATION - elapsed) / (SCENE_DURATION - RELEASE_START));
+                } else if (elapsed < totalDuration) {
+                    amount = smoothstep((totalDuration - elapsed) / releaseMs);
                 } else {
                     amount = 0;
                 }
 
                 renderPose(amount);
 
-                if (elapsed < SCENE_DURATION) {
+                if (elapsed < totalDuration) {
                     rafId = window.requestAnimationFrame(step);
                 } else {
                     rafId = 0;
@@ -198,7 +206,11 @@
             });
         }
 
-        const startTimer = () => scheduleNext(FIRST_SCENE_DELAY);
+        const startTimer = () => {
+            if (!nextTimerId) {
+                scheduleNext(FIRST_SCENE_DELAY);
+            }
+        };
         if (document.readyState === "complete") {
             startTimer();
         } else {
