@@ -234,8 +234,12 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    pointer-events: none;
+    cursor: pointer;
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+}
+
+.wax-seal:hover {
+    transform: scale(1.06);
 }
 
 .wax-seal::before {
@@ -310,7 +314,7 @@ body {
     box-shadow:
         0 8px 20px var(--btn-shadow),
         inset 0 1px 0 var(--wax-rim);
-    transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
 .seal-btn:hover {
@@ -725,7 +729,7 @@ h1 {
 .floating-hearts span:nth-child(7) { left: 86%; font-size: 18px; animation-delay: 1.2s; }
 .floating-hearts span:nth-child(8) { left: 94%; font-size: 16px; animation-delay: 7.2s; }
 
-/* Ключевые кадры (только transform и opacity) */
+/* Ключевые кадры (без пересчета раскладки) */
 @keyframes gentleArrive {
     from {
         opacity: 0;
