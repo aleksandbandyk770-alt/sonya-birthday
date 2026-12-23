@@ -1,1009 +1,636 @@
-/* Общие настройки страницы */
-body {
-    background: linear-gradient(135deg, #fff0f5, #fce1e8, #fff5ee);
-    font-family: Georgia, serif;
-    min-height: 100vh;
-    margin: 0;
+:root {
+    --desk-glow: #fff8f4;
+    --desk-base: #f5e6e6;
+    --desk-vignette: #e8cfd4;
+    --paper-cream: #fffcf8;
+    --paper-warm: #faf1eb;
+    --paper-edge: rgba(173, 121, 132, 0.34);
+    --paper-highlight: rgba(255, 255, 255, 0.92);
+    --paper-shadow-lg: rgba(112, 47, 67, 0.16);
+    --paper-shadow-sm: rgba(112, 47, 67, 0.08);
+    --env-base: #faf0ec;
+    --env-pocket: #f4e4df;
+    --env-pocket-deep: #eed9d4;
+    --env-flap: #fcf3f0;
+    --env-liner-top: #f7dbe3;
+    --env-liner-bottom: #edc2d0;
+    --env-fold-line: rgba(162, 108, 122, 0.22);
+    --wax-highlight: #e37092;
+    --wax-mid: #b23259;
+    --wax-deep: #7f1b3c;
+    --wax-rim: rgba(255, 228, 236, 0.38);
+    --wax-shadow: rgba(98, 22, 48, 0.34);
+    --wax-glyph: #fce8ee;
+    --gold-foil: #c79c6e;
+    --gold-hairline: rgba(199, 156, 110, 0.42);
+    --ink-display: #7d1f40;
+    --ink-body: #442b34;
+    --ink-muted: #7a4e5e;
+    --btn-start: #b5365f;
+    --btn-end: #8e2146;
+    --btn-hover-start: #c23e68;
+    --btn-hover-end: #9b264e;
+    --btn-border: rgba(235, 204, 172, 0.55);
+    --btn-text: #fffaf8;
+    --btn-shadow: rgba(118, 28, 58, 0.28);
+    --btn-shadow-hover: rgba(118, 28, 58, 0.38);
+    --petal-start: #f4b8cb;
+    --petal-end: #dd7797;
+    --heart-ambient: #d47896;
+    --bouquet-shadow: rgba(140, 62, 86, 0.15);
+    --love-glow-soft: rgba(125, 31, 64, 0.12);
+    --love-glow-peak: rgba(192, 66, 108, 0.34);
+    --insert-bg: rgba(250, 241, 235, 0.65);
+    --focus-ring: #7d1f40;
+    --transparent: transparent;
+    --font-display: "Cormorant Garamond", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --font-body: "Lora", Georgia, "Times New Roman", serif;
+}
 
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    overflow-x: clip;
+}
+
+body {
+    background:
+        radial-gradient(circle at 22% 16%, var(--desk-glow) 0%, var(--transparent) 48%),
+        radial-gradient(circle at 84% 86%, var(--desk-vignette) 0%, var(--transparent) 52%),
+        linear-gradient(148deg, var(--desk-glow) 0%, var(--desk-base) 54%, var(--desk-vignette) 100%);
+    color: var(--ink-body);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+/* Тонкая фактура бумаги на фоне стола */
+.paper-grain {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.page-shell {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.stationery-scene {
+    flex: 1 0 auto;
+    width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: clamp(12px, 2.4vh, 26px) clamp(12px, 4vw, 24px) clamp(6px, 1.4vh, 14px);
 }
 
-/* Центральная открытка */
-.birthday-card {
-    background: rgba(255, 255, 255, 0.92);
+/* =========================================
+   АКТ 1: ЗАКРЫТЫЙ БУМАЖНЫЙ КОНВЕРТ
+   ========================================= */
+.envelope-stage {
+    width: min(100%, 492px);
+    perspective: 1100px;
+    animation: gentleArrive 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
 
-    width: 80%;
-    max-width: 600px;
-
-    padding: 50px 35px;
-
-    border-radius: 28px;
-
-    border: 1px solid rgba(235, 180, 195, 0.35);
-
+.envelope {
+    position: relative;
+    width: 100%;
+    min-height: 360px;
+    padding: 18px 20px 26px;
+    border-radius: 16px;
+    background: linear-gradient(170deg, var(--env-base) 0%, var(--env-pocket) 100%);
+    border: 1px solid var(--paper-edge);
     box-shadow:
-        0 12px 40px rgba(190, 100, 130, 0.12),
-        0 2px 8px rgba(190, 100, 130, 0.05);
+        0 24px 54px var(--paper-shadow-lg),
+        0 6px 16px var(--paper-shadow-sm),
+        inset 0 1px 0 var(--paper-highlight);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    overflow: visible;
+    transform-style: preserve-3d;
+}
 
+/* Шелковая розовая подкладка внутри конверта */
+.envelope-liner {
+    position: absolute;
+    inset: 0 0 42% 0;
+    border-radius: 15px 15px 0 0;
+    background: linear-gradient(180deg, var(--env-liner-top) 0%, var(--env-liner-bottom) 100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.32s ease 0.08s;
+}
+
+/* Край кремового письма, выдвигающийся при открытии */
+.envelope-letter-peek {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    top: 24%;
+    bottom: 24%;
+    border-radius: 10px;
+    background: var(--paper-cream);
+    border: 1px solid var(--gold-hairline);
+    box-shadow: 0 6px 18px var(--paper-shadow-sm);
+    transform: translateY(28%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, opacity 0.3s ease 0.16s;
+}
+
+/* Боковые и нижняя складки конверта */
+.envelope-pocket-left,
+.envelope-pocket-right,
+.envelope-pocket-bottom {
+    position: absolute;
+    inset: 0;
+    border-radius: 15px;
+    pointer-events: none;
+}
+
+.envelope-pocket-left {
+    background: linear-gradient(120deg, var(--env-pocket) 0%, var(--env-pocket-deep) 100%);
+    clip-path: polygon(0 18%, 50% 56%, 0 100%);
+    opacity: 0.72;
+}
+
+.envelope-pocket-right {
+    background: linear-gradient(240deg, var(--env-pocket) 0%, var(--env-pocket-deep) 100%);
+    clip-path: polygon(100% 18%, 50% 56%, 100% 100%);
+    opacity: 0.72;
+}
+
+.envelope-pocket-bottom {
+    background: linear-gradient(180deg, var(--env-base) 0%, var(--env-pocket) 100%);
+    clip-path: polygon(0 100%, 50% 54%, 100% 100%);
+    box-shadow: inset 0 1px 0 var(--paper-highlight);
+}
+
+/* Верхний треугольный клапан конверта */
+.envelope-flap {
+    position: absolute;
+    inset: 0 0 38% 0;
+    z-index: 3;
+    border-radius: 15px 15px 0 0;
+    background: linear-gradient(180deg, var(--paper-cream) 0%, var(--env-flap) 78%, var(--env-pocket-deep) 100%);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 16px;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 10px var(--paper-shadow-sm));
+    transition: transform 0.44s cubic-bezier(0.32, 0.08, 0.24, 1) 0.06s, opacity 0.36s ease 0.14s;
+}
+
+.envelope-crest {
+    margin: 0;
+    width: min(214px, 54%);
+}
+
+.envelope-crest img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 4px 8px var(--bouquet-shadow));
+}
+
+/* Тисненая сургучная печать */
+.wax-seal {
+    position: relative;
+    z-index: 4;
+    width: 60px;
+    height: 60px;
+    margin-top: 158px;
+    margin-bottom: 22px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, var(--wax-highlight) 0%, var(--wax-mid) 52%, var(--wax-deep) 100%);
+    box-shadow:
+        0 8px 18px var(--wax-shadow),
+        inset 0 2px 4px var(--wax-rim),
+        inset 0 -3px 6px var(--wax-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+}
+
+.wax-seal:hover {
+    transform: scale(1.06);
+}
+
+.wax-seal::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    border: 1.5px solid var(--wax-rim);
+}
+
+.wax-seal-heart {
+    color: var(--wax-glyph);
+    font-size: 24px;
+    line-height: 1;
+    transform: translateY(1px);
+    user-select: none;
+}
+
+.envelope-action {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* Фаза раскрытия конверта */
+.envelope-stage.is-opening .envelope-liner {
+    opacity: 1;
+}
+
+.envelope-stage.is-opening .envelope-flap {
+    transform: rotateX(-168deg);
+    opacity: 0.25;
+}
+
+.envelope-stage.is-opening .wax-seal {
+    transform: translateY(-14px) scale(0.84);
+    opacity: 0;
+}
+
+.envelope-stage.is-opening .envelope-letter-peek {
+    transform: translateY(-18%);
+    opacity: 1;
+}
+
+.envelope-stage.is-opening .envelope-action {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+/* Кнопки действий */
+.seal-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    min-height: 46px;
+    padding: 13px 28px;
+    border: 1px solid var(--btn-border);
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--btn-start) 0%, var(--btn-end) 100%);
+    color: var(--btn-text);
+    font-family: var(--font-body);
+    font-size: clamp(15px, 2.5vw, 16.5px);
+    font-weight: 500;
+    line-height: 1.35;
     text-align: center;
-
-    animation: cardAppear 1.2s ease-out;
+    overflow-wrap: break-word;
+    cursor: pointer;
+    box-shadow:
+        0 8px 20px var(--btn-shadow),
+        inset 0 1px 0 var(--wax-rim);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
-/* Маленький подзаголовок */
+
+.seal-btn:hover {
+    background: linear-gradient(135deg, var(--btn-hover-start) 0%, var(--btn-hover-end) 100%);
+    transform: translateY(-2px);
+    box-shadow:
+        0 12px 26px var(--btn-shadow-hover),
+        inset 0 1px 0 var(--wax-rim);
+}
+
+.seal-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 12px var(--btn-shadow);
+}
+
+.seal-btn:focus-visible,
+.cats-trigger:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 4px;
+}
+
+/* =========================================
+   АКТЫ 2 И 3: ХЛОПКОВЫЙ ЛИСТ ПИСЬМА
+   ========================================= */
+.js #greetingContent:not(.is-open),
+.js #secondMessage:not(.is-visible),
+[hidden] {
+    display: none !important;
+}
+
+.js #openSecondMessage {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Режим без JavaScript: сразу показываем раскрытое письмо с обоими текстами */
+html:not(.js) #envelopeStage,
+html:not(.js) #openSecondMessage {
+    display: none;
+}
+
+html:not(.js) .letter-sheet,
+html:not(.js) #secondMessage {
+    display: block;
+    opacity: 1;
+}
+
+html:not(.js) #secondMessage {
+    margin-top: 20px;
+}
+
+.letter-sheet {
+    position: relative;
+    width: min(100%, 600px);
+    scroll-margin-top: 16px;
+    padding: clamp(22px, 3vw, 30px) clamp(20px, 5vw, 46px);
+    border-radius: 16px;
+    background: linear-gradient(180deg, var(--paper-cream) 0%, var(--paper-warm) 100%);
+    border: 1px solid var(--paper-edge);
+    box-shadow:
+        0 24px 56px var(--paper-shadow-lg),
+        0 4px 12px var(--paper-shadow-sm),
+        inset 0 1px 0 var(--paper-highlight);
+    text-align: center;
+}
+
+/* Внутренняя тонкая золотая рамка открыточного бланка */
+.letter-sheet::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--gold-hairline);
+    pointer-events: none;
+}
+
+.letter-sheet.is-open {
+    display: block;
+    animation: letterRise 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.letter-bouquet {
+    margin: 0 auto 10px;
+    max-width: 176px;
+}
+
+.letter-bouquet img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    filter: drop-shadow(0 5px 12px var(--bouquet-shadow));
+}
+
 .subtitle {
-    color: #b77b91;
-    font-size: 15px;
-    letter-spacing: 1px;
+    margin: 0 0 6px;
+    color: var(--ink-muted);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(16px, 2.6vw, 19px);
+    line-height: 1.38;
 }
 
-/* Главный заголовок */
 h1 {
-    color: #c6537a;
-    font-size: 40px;
-    line-height: 1.4;
-    margin: 25px 0;
-
-    text-shadow: 0 2px 8px rgba(198, 83, 122, 0.12);
+    margin: 0;
+    color: var(--ink-display);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(30px, 6vw, 45px);
+    line-height: 1.12;
+    overflow-wrap: break-word;
+    min-width: 0;
 }
 
-/* Декоративная линия */
-.divider {
-    width: 100px;
-    height: 2px;
-    background: #e8a6b9;
-    margin: 25px auto;
+.letter-rule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 14px auto 16px;
+    max-width: 190px;
+    color: var(--gold-foil);
+    font-size: 14px;
+    user-select: none;
 }
 
-/* Основной текст */
-.message {
-    color: #856575;
-    font-size: 19px;
-    line-height: 1.8;
+.letter-rule::before,
+.letter-rule::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--transparent), var(--gold-hairline), var(--transparent));
+}
 
-    letter-spacing: 0.3px;
-
-    max-width: 500px;
+.letter-body {
+    max-width: 48ch;
     margin: 0 auto;
 }
 
-/* Пожелание */
-.wish {
-    color: #a27688;
-    font-size: 17px;
-    line-height: 1.7;
-    margin-top: 25px;
+.message,
+.second-message {
+    margin: 0;
+    color: var(--ink-body);
+    font-size: clamp(15.5px, 2.5vw, 17.5px);
+    line-height: 1.68;
+    outline: none;
 }
 
-/* Декоративные сердечки */
-.decoration {
-    color: #df8da7;
-    font-size: 35px;
-    margin: 15px;
+.text-part {
+    display: block;
 }
 
-/* Композиция из роз */
-.rose-decoration {
+.text-part + .text-part {
+    margin-top: 11px;
+}
+
+/* Вкладыш второго письма */
+.second-message {
+    scroll-margin-top: 28px;
+    padding: 16px 14px;
+    border-radius: 10px;
+    background: var(--insert-bg);
+    border-top: 1px solid var(--gold-hairline);
+    border-bottom: 1px solid var(--gold-hairline);
+}
+
+.love-message {
+    margin: 18px 0 0;
+    color: var(--ink-display);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(24px, 4.3vw, 30px);
+    line-height: 1.22;
+}
+
+.seal-btn-secondary {
+    margin-top: 18px;
+}
+
+/* Поэтапное проявление текста строго после раскрытия конверта */
+.letter-sheet.is-open h1 {
+    opacity: 0;
+    animation: textReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+}
+
+.letter-sheet.is-open #firstMessage .text-part {
+    opacity: 0;
+    animation: textReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.letter-sheet.is-open #firstMessage .text-part:nth-child(1) {
+    animation-delay: 0.65s;
+}
+
+.letter-sheet.is-open #firstMessage .text-part:nth-child(2) {
+    animation-delay: 1.5s;
+}
+
+.letter-sheet.is-open #firstMessage .text-part:nth-child(3) {
+    animation-delay: 2.35s;
+}
+
+.letter-sheet.is-open .love-message {
+    opacity: 0;
+    animation:
+        textReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 3.15s forwards,
+        loveGlow 3.6s ease-in-out 4.2s infinite;
+}
+
+.letter-sheet.is-open #openSecondMessage {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    animation: buttonReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 3.7s forwards;
+}
+
+#secondMessage.is-visible {
+    display: block;
+    animation: insertReveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#secondMessage.is-visible .text-part {
+    opacity: 0;
+    animation: textReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+#secondMessage.is-visible .text-part:nth-child(1) {
+    animation-delay: 0.14s;
+}
+
+#secondMessage.is-visible .text-part:nth-child(2) {
+    animation-delay: 0.82s;
+}
+
+/* =========================================
+   СЦЕНА КОТИКОВ ВНИЗУ ЭКРАНА
+   ========================================= */
+.cats-stage {
+    flex: 0 0 auto;
+    width: 100%;
     display: flex;
     justify-content: center;
-    align-items: center;
-    gap: 15px;
-    margin: 20px auto 25px;
-    line-height: 1;
+    padding: 4px 12px calc(10px + env(safe-area-inset-bottom, 0px));
 }
 
-/* Центральная роза */
-.rose-decoration span:nth-child(2) {
-    font-size: 38px;
-}
-
-/* Боковые розы */
-.rose-decoration span:first-child,
-.rose-decoration span:last-child {
-    font-size: 28px;
-}
-
-/* Контейнер для парящих сердечек */
-.floating-hearts {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 10;
-}
-
-/* Общий стиль сердечек */
-.floating-hearts {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 10;
-}
-
-.floating-hearts span {
-    position: absolute;
-    bottom: -50px;
-    color: #e88ca8;
-    opacity: 0;
-    animation: floatUp 9s linear infinite;
-}
-
-/* Положение, размер и задержка каждого сердечка */
-
-.floating-hearts span:nth-child(1) {
-    left: 5%;
-    font-size: 23px;
-    animation-delay: 0s;
-}
-
-.floating-hearts span:nth-child(2) {
-    left: 15%;
-    font-size: 30px;
-    animation-delay: 2s;
-}
-
-.floating-hearts span:nth-child(3) {
-    left: 23%;
-    font-size: 19px;
-    animation-delay: 4s;
-}
-
-.floating-hearts span:nth-child(4) {
-    left: 32%;
-    font-size: 26px;
-    animation-delay: 1s;
-}
-
-.floating-hearts span:nth-child(5) {
-    left: 40%;
-    font-size: 21px;
-    animation-delay: 5s;
-}
-
-.floating-hearts span:nth-child(6) {
-    left: 48%;
-    font-size: 32px;
-    animation-delay: 3s;
-}
-
-.floating-hearts span:nth-child(7) {
-    left: 56%;
-    font-size: 20px;
-    animation-delay: 6s;
-}
-
-.floating-hearts span:nth-child(8) {
-    left: 64%;
-    font-size: 25px;
-    animation-delay: 2.5s;
-}
-
-.floating-hearts span:nth-child(9) {
-    left: 72%;
-    font-size: 18px;
-    animation-delay: 7s;
-}
-
-.floating-hearts span:nth-child(10) {
-    left: 80%;
-    font-size: 29px;
-    animation-delay: 4.5s;
-}
-
-.floating-hearts span:nth-child(11) {
-    left: 87%;
-    font-size: 22px;
-    animation-delay: 1.5s;
-}
-
-.floating-hearts span:nth-child(12) {
-    left: 93%;
-    font-size: 27px;
-    animation-delay: 5.5s;
-}
-
-.floating-hearts span:nth-child(13) {
-    left: 98%;
-    font-size: 20px;
-    animation-delay: 3.5s;
-}
-
-/* Движение сердечек */
-@keyframes floatUp {
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-    }
-
-    15% {
-        opacity: 0.7;
-    }
-
-    85% {
-        opacity: 0.7;
-    }
-
-    100% {
-        transform: translateY(-110vh) rotate(30deg);
-        opacity: 0;
-    }
-}
-
-.floating-hearts span:nth-child(1) {
-    left: 10%;
-    animation-delay: 0s;
-}
-
-.floating-hearts span:nth-child(2) {
-    left: 30%;
-    animation-delay: 2s;
-}
-
-.floating-hearts span:nth-child(3) {
-    left: 55%;
-    animation-delay: 4s;
-}
-
-.floating-hearts span:nth-child(4) {
-    left: 75%;
-    animation-delay: 1s;
-}
-
-.floating-hearts span:nth-child(5) {
-    left: 90%;
-    animation-delay: 3s;
-}
-
-/* Плавное появление открытки */
-@keyframes cardAppear {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Настройки для телефонов */
-max-width: 600px {
-    .birthday-card {
-        width: 90%;
-        padding: 35px 20px;
-    }
-}
-
-/* Кнопка открытия поздравления */
-#openGreeting {
-    background: linear-gradient(135deg, #e99ab3, #d97898);
-    color: white;
-
+.cats-trigger {
+    display: inline-flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 4px 10px 2px;
     border: none;
-    border-radius: 30px;
-
-    padding: 13px 28px;
-
-    font-size: 16px;
-    font-family: inherit;
-
+    border-radius: 22px;
+    background: var(--transparent);
     cursor: pointer;
-
-    box-shadow: 0 4px 15px rgba(190, 100, 130, 0.2);
-
-    transition: all 0.3s ease;
+    transition: transform 0.24s ease;
 }
 
-/* Эффект при наведении */
-#openGreeting:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 7px 20px rgba(190, 100, 130, 0.3);
+.cats-trigger:hover {
+    transform: translateY(-2px);
 }
 
-/* Плавное раскрытие поздравления */
-#greetingContent {
-    max-height: 0;
-    opacity: 0;
-    overflow: hidden;
-
-    transform: translateY(15px);
-
-    transition:
-        max-height 1.8s ease,
-        opacity 1.5s ease,
-        transform 1.5s ease;
-}
-
-#greetingContent.show {
-    max-height: 1000px;
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* Признание в любви */
-.love-message {
-    color: #c6537a;
-    font-size: 25px;
-    font-weight: bold;
-
-    margin-top: 30px;
-
-    text-shadow: 0 2px 8px rgba(198, 83, 122, 0.15);
-}
-
-/* Последовательное появление поздравления */
-
-#greetingContent.show h1 {
-    animation: textReveal 0.8s ease forwards;
-    animation-delay: 0.3s;
-    opacity: 0;
-}
-
-#greetingContent.show .text-part {
+.cats-svg {
+    --idle-tail-motion: 1;
     display: block;
-    opacity: 0;
-    animation: textReveal 1s ease forwards;
-}
-
-#greetingContent.show .text-part:nth-child(1) {
-    animation-delay: 1s;
-}
-
-#greetingContent.show .text-part:nth-child(2) {
-    animation-delay: 2.2s;
-}
-
-#greetingContent.show .text-part:nth-child(3) {
-    animation-delay: 3.4s;
-}
-
-#greetingContent.show .love-message {
-    opacity: 0;
-
-    animation:
-        textReveal 1.2s ease 4.8s forwards,
-        loveGlow 3s ease-in-out 6s infinite;
-}
-
-/* Эффект проявления текста */
-@keyframes textReveal {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Падающие лепестки роз */
-.falling-petals span {
-    position: absolute;
-    top: -30px;
-    width: 15px;
-    height: 21px;
-    background: linear-gradient(135deg, #f5b5c8, #e88ca8);
-    border-radius: 80% 0 80% 0;
-    opacity: 0.8;
-    animation: petalFall 12s linear infinite;
-}
-
-/* Расположение и задержка лепестков */
-
-.falling-petals span:nth-child(1) {
-    left: 5%;
-    animation-delay: 0s;
-}
-
-.falling-petals span:nth-child(2) {
-    left: 15%;
-    animation-delay: 4s;
-}
-
-.falling-petals span:nth-child(3) {
-    left: 25%;
-    animation-delay: 8s;
-}
-
-.falling-petals span:nth-child(4) {
-    left: 35%;
-    animation-delay: 2s;
-}
-
-.falling-petals span:nth-child(5) {
-    left: 45%;
-    animation-delay: 6s;
-}
-
-.falling-petals span:nth-child(6) {
-    left: 55%;
-    animation-delay: 10s;
-}
-
-.falling-petals span:nth-child(7) {
-    left: 65%;
-    animation-delay: 3s;
-}
-
-.falling-petals span:nth-child(8) {
-    left: 75%;
-    animation-delay: 7s;
-}
-
-.falling-petals span:nth-child(9) {
-    left: 85%;
-    animation-delay: 1s;
-}
-
-.falling-petals span:nth-child(10) {
-    left: 93%;
-    animation-delay: 5s;
-}
-
-.falling-petals span:nth-child(11) {
-    left: 98%;
-    animation-delay: 9s;
-}
-
-@keyframes petalFall {
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-    }
-
-    15% {
-        opacity: 0.8;
-    }
-
-    85% {
-        opacity: 0.8;
-    }
-
-    100% {
-        transform: translateY(110vh) rotate(360deg);
-        opacity: 0;
-    }
-}
-
-.falling-petals span:nth-child(1) {
-    left: 10%;
-    animation-delay: 0s;
-}
-
-.falling-petals span:nth-child(2) {
-    left: 25%;
-    animation-delay: 3s;
-}
-
-.falling-petals span:nth-child(3) {
-    left: 40%;
-    animation-delay: 6s;
-}
-
-.falling-petals span:nth-child(4) {
-    left: 55%;
-    animation-delay: 1s;
-}
-
-.falling-petals span:nth-child(5) {
-    left: 70%;
-    animation-delay: 4s;
-}
-
-.falling-petals span:nth-child(6) {
-    left: 85%;
-    animation-delay: 7s;
-}
-
-.falling-petals span:nth-child(7) {
-    left: 95%;
-    animation-delay: 2s;
-}
-
-.falling-petals span:nth-child(8) {
-    left: 5%;
-    animation-delay: 5s;
-}
-
-/* Нежное пульсирующее свечение признания */
-@keyframes loveGlow {
-    0%, 100% {
-        text-shadow: 0 2px 8px rgba(198, 83, 122, 0.15);
-    }
-
-    50% {
-        text-shadow: 0 2px 18px rgba(230, 105, 150, 0.55);
-    }
-}
-
-#openSecondMessage {
-background: linear-gradient(135deg, #e99ab3, #d97898);
-color: white;
-border: none;
-border-radius: 30px;
-padding: 13px 28px;
-font-size: 16px;
-font-family: inherit;
-cursor: pointer;
-box-shadow: 0 4px 15px rgba(190, 100, 130, 0.2);
-
-opacity: 0;
-animation: textReveal 1s ease forwards;
-animation-delay: 7.5s;
-
-transition: all 0.3s ease;
-
-}
-
-#openSecondMessage:hover {
-transform: translateY(-3px);
-box-shadow: 0 7px 20px rgba(190, 100, 130, 0.3);
-}
-
-#secondMessage {
-color: #856575;
-font-size: 19px;
-line-height: 1.8;
-letter-spacing: 0.3px;
-max-width: 500px;
-margin: 0 auto;
-
-max-height: 0;
-opacity: 0;
-overflow: hidden;
-transform: translateY(15px);
-transition:
-    max-height 2s ease,
-    opacity 2s ease,
-    transform 2s ease;
-
-}
-
-#secondMessage.show {
-max-height: 500px;
-opacity: 1;
-transform: translateY(0);
-}
-
-#secondMessage .text-part {
-display: block;
-}
-
-.message {
-    max-height: 500px;
-    overflow: hidden;
-    transition:
-        opacity 0.8s ease,
-        max-height 0.8s ease,
-        transform 0.8s ease;
-}
-
-.message.hide {
-    max-height: 0;
-    opacity: 0;
-    transform: translateY(-10px);
-    margin-top: 0;
-    margin-bottom: 0;
-}
-
-/* Кошачьи лапки */
-.paw-prints {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 0;
-}
-
-.paw-prints span {
-    position: absolute;
-    display: block;
-    width: 42px;
-    height: 42px;
-    opacity: 0;
-    animation: pawAppear 12s ease-in-out infinite;
-}
-
-/* Центральная подушечка */
-.paw-prints span::before {
-    content: "";
-    position: absolute;
-    width: 22px;
-    height: 18px;
-    background: rgba(224, 139, 169, 0.45);
-    border-radius: 50% 50% 45% 45%;
-    left: 10px;
-    top: 19px;
-}
-
-/* Четыре пальчика */
-.paw-prints span::after {
-    content: "";
-    position: absolute;
-    width: 8px;
-    height: 11px;
-    background: rgba(224, 139, 169, 0.45);
-    border-radius: 50%;
-    left: 5px;
-    top: 7px;
-    box-shadow:
-        10px -4px 0 rgba(224, 139, 169, 0.45),
-        21px -4px 0 rgba(224, 139, 169, 0.45),
-        30px 7px 0 rgba(224, 139, 169, 0.45);
-}
-
-/* Левая дорожка */
-.paw-prints span:nth-child(1) {
-    left: 4%;
-    top: 18%;
-    animation-delay: 0s;
-}
-
-.paw-prints span:nth-child(2) {
-    left: 10%;
-    top: 25%;
-    animation-delay: 1.5s;
-}
-
-.paw-prints span:nth-child(3) {
-    left: 5%;
-    top: 32%;
-    animation-delay: 3s;
-}
-
-.paw-prints span:nth-child(4) {
-    left: 12%;
-    top: 39%;
-    animation-delay: 4.5s;
-}
-
-/* Правая дорожка */
-.paw-prints span:nth-child(5) {
-    right: 12%;
-    top: 18%;
-    animation-delay: 6s;
-}
-
-.paw-prints span:nth-child(6) {
-    right: 5%;
-    top: 25%;
-    animation-delay: 7.5s;
-}
-
-.paw-prints span:nth-child(7) {
-    right: 13%;
-    top: 32%;
-    animation-delay: 9s;
-}
-
-.paw-prints span:nth-child(8) {
-    right: 6%;
-    top: 39%;
-    animation-delay: 10.5s;
-}
-
-/* Анимация появления */
-@keyframes pawAppear {
-    0% {
-        opacity: 0;
-        transform: scale(0.3) rotate(-25deg);
-    }
-
-    15% {
-        opacity: 0.4;
-        transform: scale(1) rotate(10deg);
-    }
-
-    30% {
-        opacity: 0.4;
-        transform: scale(1) rotate(10deg);
-    }
-
-    45%, 100% {
-        opacity: 0;
-        transform: scale(0.3) rotate(-15deg);
-    }
-}
-
-/* Наши маленькие питомцы */
-.cats-container {
-    position: fixed;
-    bottom: 12px;
-    left: 5%;
-    z-index: 2;
-    pointer-events: none;
-}
-
-/* Общий стиль котиков */
-.cat {
-    width: 120px;
-    height: 120px;
-    position: relative;
-}
-
-.cat-svg {
-    width: 100%;
-    height: 100%;
+    width: min(272px, 82vw);
+    height: auto;
     overflow: visible;
 }
 
-/* Расположение двух котиков */
-.cats-container {
-    display: flex;
-    align-items: flex-end;
-    gap: 12px;
+.cat-body-breathe {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: catBreathing 3.6s ease-in-out infinite;
 }
 
-/* Рыжий котик */
-.ginger-cat {
-    filter: drop-shadow(0 2px 3px rgba(120, 70, 40, 0.15));
+.ginger-cat .cat-body-breathe {
+    animation-duration: 3.3s;
 }
 
-/* =================================
-ЕСТЕСТВЕННОЕ МОРГАНИЕ КОТИКОВ
-================================= */
-
-/* Каждый глаз анимируется целиком:
-глаз + зрачок + блик */
+.black-cat .cat-body-breathe {
+    animation-duration: 3.9s;
+}
 
 .cat-eye {
-transform-box: fill-box;
-transform-origin: center;
-animation: catEyeBlink 6s ease-in-out infinite;
-}
-
-/* Плавное закрытие и открытие */
-@keyframes catEyeBlink {
-0%, 38%, 100% {
-transform: scaleY(1);
-}
-
-40% {
-    transform: scaleY(0.08);
-}
-
-42% {
-    transform: scaleY(1);
-}
-
-76% {
-    transform: scaleY(0.08);
-}
-
-82% {
-    transform: scaleY(0.08);
-}
-
-86% {
-    transform: scaleY(1);
-}
-
-}
-
-/* Рыжий котик */
-.ginger-cat .cat-eye {
-animation-delay: 0.4s;
-}
-
-/* Чёрный котик */
-.black-cat .cat-eye {
-animation-delay: 1.2s;
-}
-
-/* Подёргивание ушек */
-.cat-svg path[d^="M39 42"],
-.cat-svg path[d^="M78 28"] {
-    transform-box: fill-box;
-    transform-origin: bottom center;
-    animation: earTwitch 7s ease-in-out infinite;
-}
-
-@keyframes earTwitch {
-    0%, 90%, 94%, 100% {
-        transform: rotate(0deg);
-    }
-
-    92% {
-        transform: rotate(5deg);
-    }
-}
-
-/* =================================
-   ДЫХАНИЕ НАШИХ КОТИКОВ
-   ================================= */
-
-.cat-svg {
-    transform-origin: center bottom;
-    animation: catBreathing 3.5s ease-in-out infinite;
-}
-
-@keyframes catBreathing {
-    0%, 100% {
-        transform: scaleY(1);
-    }
-
-    50% {
-        transform: scaleY(1.025);
-    }
-}
-
-/* У каждого котика свой ритм дыхания */
-.ginger-cat .cat-svg {
-    animation-duration: 3.2s;
-}
-
-.black-cat .cat-svg {
-    animation-duration: 3.8s;
-}
-
-/* =================================
-ПЛАВНЫЕ ПОВОРОТЫ ГОЛОВЫ КОТИКОВ
-================================= */
-
-.cat-head {
-    transform-box: fill-box;
-    transform-origin: center center;
-    animation: catHeadLook 3s linear infinite;
-}
-
-@keyframes catHeadLook {
-    0% {
-        transform: rotate(-20deg);
-    }
-
-    50% {
-        transform: rotate(20deg);
-    }
-
-    100% {
-        transform: rotate(-20deg);
-    }
-}
-
-/* =================================
-НЕЗАВИСИМОЕ ДВИЖЕНИЕ УШЕК
-================================= */
-
-.cat-ear {
-transform-box: view-box;
-}
-
-/* Левое ушко */
-.ginger-cat .left-ear {
-transform-origin: 47px 34px;
-animation: leftEarTwitch 8s ease-in-out infinite;
-}
-
-/* Правое ушко */
-.ginger-cat .right-ear {
-transform-origin: 91px 37px;
-animation: rightEarTwitch 10s ease-in-out infinite;
-}
-
-@keyframes leftEarTwitch {
-0%, 25%, 100% {
-transform: rotate(0deg);
-}
-
-28% {
-    transform: rotate(-3deg);
-}
-
-32% {
-    transform: rotate(2deg);
-}
-
-36% {
-    transform: rotate(0deg);
-}
-
-}
-
-@keyframes rightEarTwitch {
-0%, 55%, 100% {
-transform: rotate(0deg);
-}
-
-58% {
-    transform: rotate(3deg);
-}
-
-62% {
-    transform: rotate(-2deg);
-}
-
-66% {
-    transform: rotate(0deg);
-}
-
-}
-
-/* Полное исчезновение бликов при моргании */
-.cat-svg circle[cx="57"],
-.cat-svg circle[cx="89"] {
     transform-box: fill-box;
     transform-origin: center;
-    animation: highlightBlink 6s infinite;
+    animation: catEyeBlink 6.2s ease-in-out infinite;
 }
 
-@keyframes highlightBlink {
-0%, 38%, 100% {
-transform: scaleY(1);
-opacity: 1;
+.ginger-cat .cat-eye {
+    animation-delay: 0.4s;
 }
 
-40% {
-    transform: scaleY(0.5);
-    opacity: 0.5;
+.black-cat .cat-eye {
+    animation-delay: 1.4s;
 }
 
-41% {
-    transform: scaleY(0.08);
-    opacity: 0;
+.eye-highlight {
+    animation: highlightBlink 6.2s ease-in-out infinite;
 }
 
-42% {
-    transform: scaleY(1);
-    opacity: 1;
+.ginger-cat .eye-highlight {
+    animation-delay: 0.4s;
 }
 
-76% {
-    transform: scaleY(0.5);
-    opacity: 0.5;
+.black-cat .eye-highlight {
+    animation-delay: 1.4s;
 }
 
-79% {
-    transform: scaleY(0.08);
-    opacity: 0;
-}
-
-82% {
-    transform: scaleY(0.08);
-    opacity: 0;
-}
-
-86% {
-    transform: scaleY(1);
-    opacity: 1;
-}
-
-}
-
-/* Плавные повороты голов котиков */
 .cat-head {
     transform-box: fill-box;
-    transform-origin: center center;
+    transform-origin: center 62%;
     animation: catHeadLook 9s ease-in-out infinite;
 }
 
-@keyframes catHeadLook {
-    0%, 20%, 100% {
-        transform: rotate(0deg);
-    }
-
-    30% {
-        transform: rotate(-9deg);
-    }
-
-    42% {
-        transform: rotate(7deg);
-    }
-
-    54% {
-        transform: rotate(-4deg);
-    }
-
-    65% {
-        transform: rotate(0deg);
-    }
-}
-
-/* Котики поворачивают головы в разное время */
 .ginger-cat .cat-head {
     animation-delay: 0s;
 }
@@ -1012,187 +639,440 @@ opacity: 1;
     animation-delay: 4.5s;
 }
 
-/* Ушки чёрного котика */
+.cat-ear {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+}
 
-/* Левое ушко */
+.ginger-cat .left-ear {
+    animation: leftEarTwitch 8.5s ease-in-out infinite;
+}
+
+.ginger-cat .right-ear {
+    animation: rightEarTwitch 10.5s ease-in-out infinite;
+}
+
 .black-cat .left-ear {
-    transform-origin: 47px 34px;
-    animation: blackLeftEarTwitch 11s ease-in-out infinite;
+    animation: leftEarTwitch 11s ease-in-out 2s infinite;
 }
 
-/* Правое ушко */
 .black-cat .right-ear {
-    transform-origin: 91px 37px;
-    animation: blackRightEarTwitch 13s ease-in-out infinite;
+    animation: rightEarTwitch 12.5s ease-in-out 3.5s infinite;
 }
 
-@keyframes blackLeftEarTwitch {
-    0%, 45%, 100% {
+.ginger-tail {
+    transform-origin: 114px 122px;
+    animation: gingerTailWag 4.4s ease-in-out infinite;
+}
+
+.black-tail {
+    transform-origin: 246px 122px;
+    animation: blackTailWag 5.2s ease-in-out infinite;
+}
+
+.cats-svg.is-heart-active .cat-tail {
+    animation: none;
+}
+
+.heart-sparkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+/* =========================================
+   СДЕРЖАННЫЕ АТМОСФЕРНЫЕ ЛЕПЕСТКИ И СЕРДЕЧКИ
+   ========================================= */
+.falling-petals,
+.floating-hearts {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.falling-petals span {
+    position: absolute;
+    top: -32px;
+    width: 13px;
+    height: 18px;
+    background: linear-gradient(135deg, var(--petal-start), var(--petal-end));
+    border-radius: 80% 0 80% 0;
+    opacity: 0;
+    animation: petalFall 15s linear infinite;
+}
+
+.falling-petals span:nth-child(1) { left: 8%; animation-delay: 0s; animation-duration: 14s; }
+.falling-petals span:nth-child(2) { left: 19%; animation-delay: 4.2s; animation-duration: 15.5s; }
+.falling-petals span:nth-child(3) { left: 32%; animation-delay: 8.5s; animation-duration: 13.8s; }
+.falling-petals span:nth-child(4) { left: 48%; animation-delay: 2.4s; animation-duration: 16s; }
+.falling-petals span:nth-child(5) { left: 62%; animation-delay: 6.7s; animation-duration: 14.6s; }
+.falling-petals span:nth-child(6) { left: 74%; animation-delay: 10.1s; animation-duration: 15.2s; }
+.falling-petals span:nth-child(7) { left: 85%; animation-delay: 1.5s; animation-duration: 13.4s; }
+.falling-petals span:nth-child(8) { left: 93%; animation-delay: 5.8s; animation-duration: 14.8s; }
+
+.floating-hearts span {
+    position: absolute;
+    bottom: -40px;
+    color: var(--heart-ambient);
+    opacity: 0;
+    animation: floatUp 13s linear infinite;
+}
+
+.floating-hearts span:nth-child(1) { left: 7%; font-size: 18px; animation-delay: 0.5s; }
+.floating-hearts span:nth-child(2) { left: 16%; font-size: 22px; animation-delay: 3.4s; }
+.floating-hearts span:nth-child(3) { left: 26%; font-size: 16px; animation-delay: 6.8s; }
+.floating-hearts span:nth-child(4) { left: 42%; font-size: 19px; animation-delay: 2.1s; }
+.floating-hearts span:nth-child(5) { left: 58%; font-size: 17px; animation-delay: 8.4s; }
+.floating-hearts span:nth-child(6) { left: 73%; font-size: 21px; animation-delay: 4.6s; }
+.floating-hearts span:nth-child(7) { left: 86%; font-size: 18px; animation-delay: 1.2s; }
+.floating-hearts span:nth-child(8) { left: 94%; font-size: 16px; animation-delay: 7.2s; }
+
+/* Ключевые кадры (без пересчета раскладки) */
+@keyframes gentleArrive {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes letterRise {
+    from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes insertReveal {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes textReveal {
+    from {
+        opacity: 0;
+        transform: translateY(9px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes buttonReveal {
+    0% {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(9px);
+    }
+    1% {
+        opacity: 0;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(9px);
+    }
+    100% {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+}
+
+@keyframes loveGlow {
+    0%, 100% {
+        text-shadow: 0 2px 8px var(--love-glow-soft);
+    }
+    50% {
+        text-shadow: 0 2px 16px var(--love-glow-peak);
+    }
+}
+
+@keyframes petalFall {
+    0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.5;
+    }
+    82% {
+        opacity: 0.45;
+    }
+    100% {
+        transform: translateY(112vh) translateX(-22px) rotate(310deg);
+        opacity: 0;
+    }
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    16% {
+        opacity: 0.34;
+    }
+    82% {
+        opacity: 0.3;
+    }
+    100% {
+        transform: translateY(-112vh) translateX(16px) rotate(20deg);
+        opacity: 0;
+    }
+}
+
+@keyframes catBreathing {
+    0%, 100% {
+        transform: scaleY(1);
+    }
+    50% {
+        transform: scaleY(1.024);
+    }
+}
+
+@keyframes catEyeBlink {
+    0%, 38%, 43%, 76%, 85%, 100% {
+        transform: scaleY(1);
+    }
+    40.5%, 79%, 82% {
+        transform: scaleY(0.08);
+    }
+}
+
+@keyframes highlightBlink {
+    0%, 38%, 43%, 76%, 85%, 100% {
+        opacity: 1;
+    }
+    40.5%, 79%, 82% {
+        opacity: 0;
+    }
+}
+
+@keyframes catHeadLook {
+    0%, 24%, 72%, 100% {
         transform: rotate(0deg);
     }
-
-    48% {
-        transform: rotate(-3deg);
+    36% {
+        transform: rotate(-6deg);
     }
+    50% {
+        transform: rotate(5deg);
+    }
+    62% {
+        transform: rotate(-2.5deg);
+    }
+}
 
-    52% {
+@keyframes leftEarTwitch {
+    0%, 28%, 37%, 100% {
+        transform: rotate(0deg);
+    }
+    31% {
+        transform: rotate(-4deg);
+    }
+    34% {
         transform: rotate(2deg);
     }
-
-    56% {
-        transform: rotate(0deg);
-    }
 }
 
-@keyframes blackRightEarTwitch {
-    0%, 70%, 100% {
+@keyframes rightEarTwitch {
+    0%, 56%, 65%, 100% {
         transform: rotate(0deg);
     }
-
-    73% {
-        transform: rotate(3deg);
+    59% {
+        transform: rotate(4deg);
     }
-
-    77% {
+    62% {
         transform: rotate(-2deg);
     }
-
-    81% {
-        transform: rotate(0deg);
-    }
-}
-
-/* Базовые настройки хвостиков */
-.cat-tail {
-    transform-box: view-box;
-    transform-origin: 98px 100px;
-}
-
-/* Рыжий котик */
-.ginger-cat .cat-tail {
-    animation: gingerTailWag 4s ease-in-out infinite;
 }
 
 @keyframes gingerTailWag {
-    0%, 15%, 100% {
+    0%, 18%, 100% {
         transform: rotate(0deg);
     }
-
-    25% {
-        transform: rotate(8deg);
+    34% {
+        transform: rotate(calc(6deg * var(--idle-tail-motion, 1)));
     }
-
-    40% {
-        transform: rotate(-5deg);
+    56% {
+        transform: rotate(calc(-9deg * var(--idle-tail-motion, 1)));
     }
-
-    50% {
-        transform: rotate(-18deg);
+    78% {
+        transform: rotate(calc(4deg * var(--idle-tail-motion, 1)));
     }
-
-    60% {
-        transform: rotate(-18deg);
-    }
-
-    70% {
-        transform: rotate(6deg);
-    }
-
-    85% {
-        transform: rotate(-3deg);
-    }
-}
-
-/* Чёрный котик */
-.black-cat .cat-tail {
-    animation: blackTailWag 5s ease-in-out infinite;
-
 }
 
 @keyframes blackTailWag {
-    0%, 20%, 100% {
+    0%, 22%, 100% {
         transform: rotate(0deg);
     }
-
-    30% {
-        transform: rotate(-7deg);
+    38% {
+        transform: rotate(calc(-6deg * var(--idle-tail-motion, 1)));
     }
-
-    45% {
-        transform: rotate(5deg);
+    60% {
+        transform: rotate(calc(9deg * var(--idle-tail-motion, 1)));
     }
-
-    55%, 65% {
-        transform: rotate(17deg);
-    }
-
-    75% {
-        transform: rotate(-3deg);
-    }
-
-    90% {
-        transform: rotate(4deg);
+    82% {
+        transform: rotate(calc(-3deg * var(--idle-tail-motion, 1)));
     }
 }
 
-/* Котики сближаются друг с другом */
-.cats-container.heart-tails .ginger-cat {
-    animation: gingerApproach 4s ease-in-out forwards;
-}
-
-.cats-container.heart-tails .black-cat {
-    animation: blackApproach 4s ease-in-out forwards;
-}
-
-@keyframes gingerApproach {
-    0%, 100% {
-        transform: translateX(0);
+/* Адаптация под узкие телефоны и низкий альбомный режим */
+@media (max-width: 600px) {
+    .envelope {
+        min-height: 324px;
+        padding: 16px 16px 22px;
     }
 
-    30%, 65% {
-        transform: translateX(12px);
-    }
-}
-
-@keyframes blackApproach {
-    0%, 100% {
-        transform: translateX(0);
+    .wax-seal {
+        width: 54px;
+        height: 54px;
+        margin-top: 136px;
+        margin-bottom: 18px;
     }
 
-    30%, 65% {
-        transform: translateX(-12px);
+    .letter-bouquet {
+        max-width: 164px;
+    }
+
+    .seal-btn {
+        padding: 12px 18px;
+        font-size: 14.5px;
     }
 }
 
-/* Подготовка хвоста чёрного котика к сердечку */
-.black-cat .cat-tail {
-    transform-box: view-box;
-    transform-origin: 98px 100px;
-}
-
-/* Режим кошачьего сердечка */
-.cats-container.heart-tails .ginger-cat .cat-tail {
-    animation: gingerHeartTail 2s ease-in-out forwards;
-}
-
-.cats-container.heart-tails .black-cat .cat-tail {
-    animation: blackHeartTail 2s ease-in-out forwards;
-}
-
-@keyframes gingerHeartTail {
-    from {
-        transform: rotate(0deg);
+@media (max-width: 360px) {
+    .stationery-scene {
+        padding: 10px 10px 6px;
     }
-    to {
-        transform: rotate(-35deg);
+
+    .envelope {
+        min-height: 292px;
+        padding: 12px 12px 18px;
+    }
+
+    .wax-seal {
+        width: 48px;
+        height: 48px;
+        margin-top: 118px;
+        margin-bottom: 14px;
+    }
+
+    .letter-sheet {
+        padding: 20px 16px;
+        border-radius: 14px;
+    }
+
+    .letter-sheet::before {
+        inset: 7px;
+    }
+
+    .seal-btn {
+        width: 100%;
+        padding: 12px 14px;
+        font-size: 15px;
+    }
+
+    .cats-svg {
+        width: min(248px, 84vw);
     }
 }
 
-@keyframes blackHeartTail {
-    from {
-        transform: rotate(0deg);
+@media (max-height: 500px) {
+    .stationery-scene {
+        padding-top: 8px;
+        padding-bottom: 4px;
     }
-    to {
-        transform: rotate(35deg);
+
+    .envelope {
+        min-height: 230px;
+        padding: 10px 16px 16px;
+    }
+
+    .envelope-crest {
+        width: min(148px, 38%);
+    }
+
+    .wax-seal {
+        width: 44px;
+        height: 44px;
+        margin-top: 90px;
+        margin-bottom: 12px;
+    }
+
+    .wax-seal-heart {
+        font-size: 19px;
+    }
+
+    .letter-sheet {
+        padding: 16px 20px;
+    }
+
+    .letter-bouquet {
+        max-width: 138px;
+    }
+
+    .cats-svg {
+        width: min(220px, 52vw);
+    }
+}
+
+/* Полная поддержка режима уменьшенного движения */
+@media (prefers-reduced-motion: reduce) {
+    .envelope-stage,
+    .letter-sheet.is-open,
+    .letter-sheet.is-open h1,
+    .letter-sheet.is-open #firstMessage .text-part,
+    .letter-sheet.is-open .love-message,
+    .letter-sheet.is-open #openSecondMessage,
+    #secondMessage.is-visible,
+    #secondMessage.is-visible .text-part,
+    .cat-body-breathe,
+    .cat-eye,
+    .eye-highlight,
+    .cat-head,
+    .cat-ear,
+    .cat-tail {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .letter-sheet.is-open #openSecondMessage,
+    .js #openSecondMessage {
+        visibility: visible !important;
+        pointer-events: auto !important;
+    }
+
+    .falling-petals,
+    .floating-hearts {
+        display: none;
+    }
+
+    .envelope-flap,
+    .envelope-liner,
+    .envelope-letter-peek,
+    .wax-seal,
+    .seal-btn,
+    .cats-trigger,
+    .heart-sparkle {
+        transition: none !important;
     }
 }
