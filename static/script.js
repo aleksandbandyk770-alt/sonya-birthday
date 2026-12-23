@@ -44,7 +44,7 @@
             firstMessage.focus({ preventScroll: true });
             greetingContent.scrollIntoView({
                 behavior: reducedMotionQuery.matches ? "auto" : "smooth",
-                block: "nearest",
+                block: "start",
             });
         }
 
@@ -58,7 +58,7 @@
             }
 
             envelopeStage.classList.add("is-opening");
-            window.setTimeout(showLetterSheet, 320);
+            window.setTimeout(showLetterSheet, 640);
         });
 
         openSecondBtn.addEventListener("click", () => {
@@ -73,7 +73,7 @@
             secondMessage.focus({ preventScroll: true });
             secondMessage.scrollIntoView({
                 behavior: reducedMotionQuery.matches ? "auto" : "smooth",
-                block: "nearest",
+                block: "start",
             });
         });
     }
@@ -225,4 +225,5 @@
 
     initEnvelopeExperience();
     initCatsScene();
+    document.documentElement.dataset.cardReady = "1";
 })();

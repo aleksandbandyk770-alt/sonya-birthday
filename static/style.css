@@ -139,7 +139,7 @@ body {
     background: linear-gradient(180deg, var(--env-liner-top) 0%, var(--env-liner-bottom) 100%);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.28s ease;
+    transition: opacity 0.32s ease 0.08s;
 }
 
 /* Край кремового письма, выдвигающийся при открытии */
@@ -156,7 +156,7 @@ body {
     transform: translateY(28%);
     opacity: 0;
     pointer-events: none;
-    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, opacity 0.3s ease 0.16s;
 }
 
 /* Боковые и нижняя складки конверта */
@@ -192,6 +192,7 @@ body {
     position: absolute;
     inset: 0 0 38% 0;
     z-index: 3;
+    border-radius: 15px 15px 0 0;
     background: linear-gradient(180deg, var(--paper-cream) 0%, var(--env-flap) 78%, var(--env-pocket-deep) 100%);
     clip-path: polygon(0 0, 100% 0, 50% 100%);
     transform-origin: top center;
@@ -201,7 +202,7 @@ body {
     padding-top: 16px;
     pointer-events: none;
     filter: drop-shadow(0 6px 10px var(--paper-shadow-sm));
-    transition: transform 0.34s cubic-bezier(0.32, 0.08, 0.24, 1), opacity 0.3s ease;
+    transition: transform 0.44s cubic-bezier(0.32, 0.08, 0.24, 1) 0.06s, opacity 0.36s ease 0.14s;
 }
 
 .envelope-crest {
@@ -342,6 +343,8 @@ body {
 
 .js #openSecondMessage {
     opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
 
 /* Режим без JavaScript: сразу показываем раскрытое письмо с обоими текстами */
@@ -363,6 +366,7 @@ html:not(.js) #secondMessage {
 .letter-sheet {
     position: relative;
     width: min(100%, 600px);
+    scroll-margin-top: 16px;
     padding: clamp(22px, 3vw, 30px) clamp(20px, 5vw, 46px);
     border-radius: 16px;
     background: linear-gradient(180deg, var(--paper-cream) 0%, var(--paper-warm) 100%);
@@ -466,6 +470,7 @@ h1 {
 
 /* Вкладыш второго письма */
 .second-message {
+    scroll-margin-top: 28px;
     padding: 16px 14px;
     border-radius: 10px;
     background: var(--insert-bg);
@@ -518,7 +523,9 @@ h1 {
 
 .letter-sheet.is-open #openSecondMessage {
     opacity: 0;
-    animation: textReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 3.8s forwards;
+    visibility: hidden;
+    pointer-events: none;
+    animation: buttonReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 3.7s forwards;
 }
 
 #secondMessage.is-visible {
@@ -759,6 +766,27 @@ h1 {
     }
     to {
         opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes buttonReveal {
+    0% {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(9px);
+    }
+    1% {
+        opacity: 0;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(9px);
+    }
+    100% {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
         transform: translateY(0);
     }
 }
@@ -1021,6 +1049,12 @@ h1 {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
+    }
+
+    .letter-sheet.is-open #openSecondMessage,
+    .js #openSecondMessage {
+        visibility: visible !important;
+        pointer-events: auto !important;
     }
 
     .falling-petals,
