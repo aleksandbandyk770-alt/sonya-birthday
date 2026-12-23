@@ -11,8 +11,8 @@
     --ink-muted: #8b556b;
     --ornament: #d982a0;
     --divider: rgba(217, 130, 160, 0.48);
-    --btn-start: #df7499;
-    --btn-end: #be4a74;
+    --btn-start: #c24c78;
+    --btn-end: #9e315b;
     --btn-shadow: rgba(176, 68, 108, 0.28);
     --btn-text: #ffffff;
     --petal-start: #f7c0d2;
@@ -73,6 +73,7 @@ body {
 .birthday-card {
     position: relative;
     width: min(100%, 600px);
+    scroll-margin-top: 16px;
     padding: clamp(22px, 3.6vw, 38px) clamp(18px, 4.8vw, 42px);
     border-radius: 28px;
     background: var(--card-bg);
@@ -259,6 +260,10 @@ h1 {
     margin-top: 11px;
 }
 
+.second-message {
+    scroll-margin-top: 28px;
+}
+
 .love-message {
     margin: 18px 0 0;
     color: var(--ink-display);
@@ -304,7 +309,9 @@ h1 {
 
 .greeting-content.is-open #openSecondMessage {
     opacity: 0;
-    animation: textReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 4.2s forwards;
+    visibility: hidden;
+    pointer-events: none;
+    animation: buttonReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 4.2s forwards;
 }
 
 #secondMessage.is-visible {
@@ -598,6 +605,27 @@ h1 {
     }
 }
 
+@keyframes buttonReveal {
+    0% {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(10px);
+    }
+    1% {
+        opacity: 0;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+}
+
 @keyframes loveGlow {
     0%, 100% {
         text-shadow: 0 2px 8px rgba(163, 51, 93, 0.14);
@@ -853,6 +881,11 @@ h1 {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
+    }
+
+    .greeting-content.is-open #openSecondMessage {
+        visibility: visible !important;
+        pointer-events: auto !important;
     }
 
     .floating-hearts,

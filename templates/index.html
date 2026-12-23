@@ -269,7 +269,8 @@
         </footer>
     </div>
 
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script src="{{ url_for('static', filename='script.js') }}" onerror="document.documentElement.classList.remove('js')"></script>
+    <script>if (!document.documentElement.dataset.cardReady) document.documentElement.classList.remove("js");</script>
 </body>
 
 </html>

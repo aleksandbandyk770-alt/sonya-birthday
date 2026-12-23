@@ -7,6 +7,7 @@
     const firstMessage = document.getElementById("firstMessage");
     const secondMessage = document.getElementById("secondMessage");
     const openSecondBtn = document.getElementById("openSecondMessage");
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     let greetingOpened = false;
     let secondOpened = false;
@@ -34,7 +35,10 @@
             greetingContent.classList.add("is-open");
 
             firstMessage.focus({ preventScroll: true });
-            greetingContent.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            (birthdayCard || greetingContent).scrollIntoView({
+                behavior: reducedMotionQuery.matches ? "auto" : "smooth",
+                block: "start",
+            });
         });
 
         openSecondBtn.addEventListener("click", () => {
@@ -47,7 +51,10 @@
             secondMessage.classList.add("is-visible");
 
             secondMessage.focus({ preventScroll: true });
-            secondMessage.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            secondMessage.scrollIntoView({
+                behavior: reducedMotionQuery.matches ? "auto" : "smooth",
+                block: "start",
+            });
         });
     }
 
@@ -65,7 +72,6 @@
         }
 
         const sceneWidth = catScene.viewBox.baseVal.width || 360;
-        const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
         // Спокойная поза хвоста рыжего котика (черный - точное зеркало по центру sceneWidth)
         const idleTail = [
@@ -202,4 +208,5 @@
 
     initDisclosure();
     initCatsScene();
+    document.documentElement.dataset.cardReady = "1";
 })();
